@@ -90,6 +90,9 @@ nomad_vault_url: "http://vault.service.consul:8200"
 # Leave as an empty map to omit default_identity from the vault {} block.
 nomad_vault_default_identity: {}
 
+# Workload identity JWT issuer (`iss`); never change it once set.
+nomad_oidc_issuer: ""
+
 # Configuration for server nodes
 nomad_server: false
 nomad_server_bootstrap_expect: 1
