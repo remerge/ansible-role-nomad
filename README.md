@@ -102,11 +102,6 @@ nomad_client_host_networks: []
 nomad_client_max_kill_timeout: 5m
 nomad_docker_auth_enabled: false
 nomad_docker_auth_file: /root/.docker/config.json
-# Content of nomad_docker_auth_file. Leave it empty when something else owns
-# the file, such as a Nomad job that writes short-lived registry tokens into
-# it: the role then only creates the file as `{}` if it is missing, so the
-# Docker driver can still pull public images, and never overwrites it.
-nomad_docker_auth_config: ""
 # How long the Docker driver keeps an image after its last task stopped.
 # Nomad's own default of 3m makes periodic jobs download their full image on
 # every run; keep it above the longest periodic interval.
