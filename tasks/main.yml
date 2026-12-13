@@ -107,13 +107,17 @@
     group: root
     mode: "0750"
 
-- name: Store docker auth config
+# The Docker driver opens this file for every pull, public images included,
+# and fails the pull when it is missing. Its content belongs to whatever
+# writes the registry tokens (the docker-auth Nomad job), never to the role.
+- name: Create empty docker auth config
   ansible.builtin.copy:
-    content: "{{ nomad_docker_auth_config }}"
+    content: "{}\n"
     dest: "{{ nomad_docker_auth_file }}"
     owner: root
     group: root
     mode: "0640"
+    force: false
   when:
     - nomad_docker_auth_enabled
 
