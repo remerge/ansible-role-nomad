@@ -116,6 +116,19 @@
     mode: "0640"
   when:
     - nomad_docker_auth_enabled
+    - nomad_docker_auth_config | length > 0
+
+- name: Create empty docker auth config owned by something else
+  ansible.builtin.copy:
+    content: "{}\n"
+    dest: "{{ nomad_docker_auth_file }}"
+    owner: root
+    group: root
+    mode: "0640"
+    force: false
+  when:
+    - nomad_docker_auth_enabled
+    - nomad_docker_auth_config | length == 0
 
 - name: Configure nomad client
   ansible.builtin.template:
